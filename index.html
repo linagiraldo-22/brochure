@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EUNOia SST Labs — Seguridad y Salud en el Trabajo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple: #7B52AB;
+    --purple-dark: #4B2E73;
+    --purple-deeper: #2E1B47;
+    --purple-light: #A87FD1;
+    --lavender: #F6F2FB;
+    --lavender-2: #EFE6F9;
+    --white: #FFFFFF;
+    --ink: #241B33;
+    --gray: #6E6680;
+    --teal: #14B899;
+    --teal-dark: #0E8E77;
+    --radius: 18px;
+    --display: 'Century Gothic', 'Space Grotesk', 'Poppins', sans-serif;
+    --body-font: 'Century Gothic', 'Poppins', sans-serif;
+    --shadow-soft: 0 20px 50px -20px rgba(75, 46, 115, 0.35);
+    --shadow-card: 0 10px 30px -12px rgba(46, 27, 71, 0.18);
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    font-family: var(--body-font);
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg{ display:block; max-width:100%; }
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  button{ font-family: inherit; cursor:pointer; border:none; background:none; }
+  .container{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--display); font-weight:600; font-size:12.5px;
+    letter-spacing: 0.16em; text-transform:uppercase;
+    color: var(--purple);
+    background: var(--lavender-2);
+    padding: 7px 16px; border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); }
+  h1,h2,h3,h4{ font-family: var(--display); color: var(--purple-deeper); letter-spacing:-0.01em; }
+  h1{ font-size: clamp(34px,4.6vw,56px); font-weight:700; line-height:1.08; }
+  h2{ font-size: clamp(26px,3.4vw,38px); font-weight:700; line-height:1.15; }
+  h3{ font-size: 20px; font-weight:700; }
+  p{ color: var(--gray); font-size:16px; }
+  .section{ padding: 108px 0; position:relative; }
+  .section.alt{ background: var(--lavender); }
+  .section-head{ max-width: 640px; margin-bottom:56px; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family: var(--display); font-weight:700; font-size:14.5px;
+    letter-spacing:0.02em;
+    padding: 15px 28px; border-radius: 999px;
+    transition: all .25s ease;
+  }
+  .btn-primary{ background: var(--purple); color:var(--white); box-shadow: 0 12px 24px -8px rgba(123,82,171,0.55); }
+  .btn-primary:hover{ background: var(--purple-dark); transform: translateY(-2px); box-shadow: 0 16px 30px -8px rgba(123,82,171,0.6); }
+  .btn-ghost{ border:1.5px solid var(--purple); color:var(--purple); }
+  .btn-ghost:hover{ background: var(--purple); color:var(--white); }
+  .btn-white{ background:var(--white); color:var(--purple-dark); }
+  .btn-white:hover{ transform: translateY(-2px); box-shadow: 0 16px 30px -8px rgba(0,0,0,0.25); }
+
+  /* NAV */
+  header.nav{
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(123,82,171,0.12);
+    transition: box-shadow .3s ease;
+  }
+  header.nav.scrolled{ box-shadow: 0 8px 30px -14px rgba(46,27,71,0.25); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding: 16px 32px; max-width:1180px; margin:0 auto; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:19px; color:var(--purple-deeper); }
+  .logo .mark{ width:34px; height:34px; }
+  .logo .sub{ font-size:10px; letter-spacing:0.18em; color:var(--gray); font-weight:600; display:block; margin-top:-2px; }
+  .nav-links{ display:flex; gap:34px; align-items:center; }
+  .nav-links a{ font-size:14.5px; font-weight:600; color: var(--ink); position:relative; padding:4px 0; }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--purple); transition: width .25s ease; }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; align-items:center; gap:18px; }
+  .burger{ display:none; flex-direction:column; gap:5px; }
+  .burger span{ width:24px; height:2.5px; background:var(--purple-deeper); border-radius:2px; }
+
+  /* HERO */
+  .hero{ padding: 176px 0 100px; position:relative; overflow:hidden; }
+  .hero::before{
+    content:""; position:absolute; top:-180px; right:-220px; width:620px; height:620px;
+    background: radial-gradient(circle, rgba(123,82,171,0.16), transparent 68%);
+    border-radius:50%; z-index:0;
+  }
+  .hero-grid{ display:grid; grid-template-columns: 1.05fr 0.95fr; gap:60px; align-items:center; position:relative; z-index:1; }
+  .hero h1{ margin-bottom:22px; }
+  .hero h1 .accent{ color: var(--purple); }
+  .hero p.lead{ font-size:18px; max-width:480px; margin-bottom:34px; }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px; }
+  .hero-stats{ display:flex; gap:38px; flex-wrap:wrap; }
+  .hero-stats .stat b{ font-family:var(--display); font-size:26px; color:var(--purple-deeper); display:block; }
+  .hero-stats .stat span{ font-size:12.5px; color:var(--gray); font-weight:600; letter-spacing:0.02em; }
+
+  /* PHVA WHEEL - signature element */
+  .wheel-wrap{ position:relative; display:flex; align-items:center; justify-content:center; }
+  .wheel-card{
+    background: var(--white); border-radius: 28px; box-shadow: var(--shadow-soft);
+    padding: 34px; width:100%; max-width:440px; position:relative;
+  }
+  .wheel-svg{ width:100%; height:auto; }
+  .wheel-center-label{ font-family:var(--display); font-weight:800; font-size:13px; fill:var(--purple-deeper); }
+  .wheel-badge{
+    position:absolute; background:var(--white); border-radius:16px; box-shadow: var(--shadow-card);
+    padding:12px 16px; display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; color:var(--purple-deeper);
+  }
+  .wheel-badge.b1{ top:6%; left:-8%; }
+  .wheel-badge.b2{ bottom:2%; right:-10%; }
+  .wheel-badge svg{ width:18px; height:18px; }
+
+  /* ICONS */
+  .icon-circle{
+    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background: var(--lavender-2); margin-bottom:18px;
+  }
+  .icon-circle svg{ width:26px; height:26px; stroke:var(--purple); }
+  .icon-circle.dark{ background: var(--purple); }
+  .icon-circle.dark svg{ stroke:var(--white); }
+  .icon-circle.teal{ background: rgba(20,184,153,0.12); }
+  .icon-circle.teal svg{ stroke:var(--teal-dark); }
+
+  /* PROBLEM */
+  .problem-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:22px; }
+  .problem-card{
+    background: var(--white); border-radius: var(--radius); padding:28px 24px;
+    box-shadow: var(--shadow-card); border-top:3px solid var(--purple);
+  }
+  .problem-card b{ display:block; font-family:var(--display); font-size:15px; color:var(--purple-deeper); margin-bottom:8px; }
+  .problem-card p{ font-size:14.5px; }
+
+  /* SOLUTION - PHVA cards */
+  .phva-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:20px; margin-top:20px; }
+  .phva-card{
+    background: var(--white); border-radius: var(--radius); padding: 30px 24px;
+    box-shadow: var(--shadow-card); position:relative; transition: transform .25s ease;
+  }
+  .phva-card:hover{ transform: translateY(-6px); }
+  .phva-letter{
+    font-family:var(--display); font-weight:800; font-size:13px; color:var(--white);
+    background:var(--purple); width:30px; height:30px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .phva-card h3{ font-size:17px; margin-bottom:8px; }
+  .phva-card p{ font-size:14px; }
+  .phva-card ul{ margin-top:12px; }
+  .phva-card ul li{ font-size:13px; color:var(--gray); padding-left:16px; position:relative; margin-bottom:6px; }
+  .phva-card ul li::before{ content:"—"; position:absolute; left:0; color:var(--purple-light); }
+
+  /* SERVICES TABS */
+  .tabs{ display:flex; gap:10px; margin-bottom:38px; background:var(--lavender-2); padding:6px; border-radius:999px; width:fit-content; }
+  .tab-btn{
+    font-family:var(--display); font-weight:700; font-size:13.5px; padding:12px 24px; border-radius:999px;
+    color:var(--purple-dark); transition: all .25s ease;
+  }
+  .tab-btn.active{ background:var(--purple); color:var(--white); box-shadow: 0 8px 18px -6px rgba(123,82,171,0.5); }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px; }
+  .service-card{
+    background:var(--white); border-radius: var(--radius); padding:26px 22px; box-shadow: var(--shadow-card);
+  }
+  .service-card h4{ font-family:var(--display); font-size:15.5px; color:var(--purple-deeper); margin-bottom:8px; }
+  .service-card p{ font-size:13.5px; }
+
+  /* PROCESS TIMELINE */
+  .timeline{ position:relative; margin-top:60px; }
+  .timeline-line{ position:absolute; top:26px; left:0; right:0; height:2px; background: var(--lavender-2); z-index:0; }
+  .timeline-track{ display:grid; grid-template-columns: repeat(5,1fr); gap:16px; position:relative; z-index:1; }
+  .tl-step{ text-align:left; }
+  .tl-num{
+    width:52px; height:52px; border-radius:16px; background:var(--white); border:2px solid var(--purple);
+    color:var(--purple-deeper); font-family:var(--display); font-weight:800; font-size:17px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px; box-shadow: var(--shadow-card);
+  }
+  .tl-step:nth-child(odd) .tl-num{ background:var(--purple); color:var(--white); }
+  .tl-step h4{ font-family:var(--display); font-size:14.5px; color:var(--purple-deeper); margin-bottom:6px; }
+  .tl-step p{ font-size:13px; }
+
+  /* BENEFITS */
+  .benefit-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:22px; }
+  .benefit-card{
+    background: var(--white); border-radius: var(--radius); padding:30px 24px; box-shadow: var(--shadow-card);
+    text-align:left;
+  }
+  .benefit-card h4{ font-family:var(--display); font-size:16px; color:var(--purple-deeper); margin-bottom:8px; }
+  .benefit-card p{ font-size:13.5px; }
+
+  /* DIFFERENTIATORS */
+  .diff-wrap{ display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:center; }
+  .diff-list{ display:flex; flex-direction:column; gap:26px; }
+  .diff-item{ display:flex; gap:18px; align-items:flex-start; }
+  .diff-item .icon-circle{ flex-shrink:0; margin-bottom:0; }
+  .diff-item h4{ font-family:var(--display); font-size:16px; color:var(--purple-deeper); margin-bottom:4px; }
+  .diff-item p{ font-size:14px; }
+  .diff-visual{
+    background: linear-gradient(155deg, var(--purple-deeper), var(--purple) 60%, var(--purple-light));
+    border-radius: 28px; padding:46px; color:var(--white); box-shadow: var(--shadow-soft);
+    position:relative; overflow:hidden;
+  }
+  .diff-visual::after{
+    content:""; position:absolute; width:280px; height:280px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.15); top:-80px; right:-80px;
+  }
+  .diff-visual h3{ color:var(--white); font-size:22px; margin-bottom:14px; }
+  .diff-visual p{ color:rgba(255,255,255,0.82); font-size:14.5px; margin-bottom:26px; }
+  .diff-quote{ font-family:var(--display); font-size:19px; font-weight:600; line-height:1.4; }
+
+  /* TESTIMONIALS */
+  .test-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:22px; }
+  .test-card{
+    background: var(--white); border-radius: var(--radius); padding:30px 26px; box-shadow: var(--shadow-card);
+    border-left:3px solid var(--teal);
+  }
+  .test-card p.quote{ font-size:14.5px; color:var(--ink); font-style:italic; margin-bottom:20px; }
+  .test-who{ display:flex; align-items:center; gap:12px; }
+  .test-avatar{
+    width:42px; height:42px; border-radius:50%; background:var(--purple); color:var(--white);
+    display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:14px;
+  }
+  .test-who b{ display:block; font-size:13.5px; color:var(--purple-deeper); }
+  .test-who span{ font-size:12px; color:var(--gray); }
+
+  .clients-strip{ margin-top:50px; text-align:center; }
+  .clients-strip > span{ display:block; font-family:var(--display); font-size:12.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray); margin-bottom:20px; }
+  .clients-marquee{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px 28px; }
+  .clients-marquee span{ font-family:var(--display); font-weight:700; font-size:15px; color:var(--purple-dark); opacity:0.75; }
+
+  /* CTA / CONTACT */
+  .cta-section{
+    background: linear-gradient(135deg, var(--purple-deeper), var(--purple));
+    border-radius: 32px; padding:64px; color:var(--white); position:relative; overflow:hidden;
+    margin: 0 32px;
+    max-width: 1180px; margin-left:auto; margin-right:auto;
+  }
+  .cta-section::before{
+    content:""; position:absolute; width:420px; height:420px; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+    top:-140px; left:-100px;
+  }
+  .cta-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:50px; position:relative; z-index:1; }
+  .cta-section h2{ color:var(--white); margin-bottom:16px; }
+  .cta-section p{ color:rgba(255,255,255,0.82); margin-bottom:30px; font-size:15.5px; }
+  .cta-form{ background:var(--white); border-radius:22px; padding:30px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.4); }
+  .cta-form h4{ font-family:var(--display); color:var(--purple-deeper); font-size:16px; margin-bottom:18px; }
+  .form-row{ display:flex; flex-direction:column; gap:14px; }
+  .form-row input, .form-row select, .form-row textarea{
+    font-family: var(--body-font); font-size:14px; padding:13px 16px; border-radius:12px;
+    border:1.5px solid var(--lavender-2); background: var(--lavender); color:var(--ink);
+    outline:none; transition: border-color .2s ease;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{ border-color:var(--purple); }
+  .cta-form .btn-primary{ width:100%; justify-content:center; margin-top:6px; }
+  .form-success{ text-align:center; padding:20px 6px 8px; }
+  .form-success .success-icon{
+    width:56px; height:56px; border-radius:50%; background: var(--teal);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+    box-shadow: 0 10px 24px -8px rgba(20,184,153,0.55);
+  }
+  .form-success .success-icon svg{ width:26px; height:26px; }
+  .form-success h4{ font-family:var(--display); color:var(--purple-deeper); font-size:18px; margin-bottom:10px; }
+  .form-success p{ font-size:13.5px; color:var(--gray); margin-bottom:6px; }
+  .contact-info{ display:flex; gap:22px; margin-top:30px; flex-wrap:wrap; }
+  .contact-info div{ display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:600; }
+  .contact-info svg{ width:18px; height:18px; stroke:var(--white); }
+
+  /* FOOTER */
+  footer{ padding:56px 0 30px; }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; margin-bottom:40px; }
+  .footer-brand p{ font-size:13.5px; max-width:280px; margin-top:12px; }
+  .footer-cols{ display:flex; gap:60px; flex-wrap:wrap; }
+  .footer-col h5{ font-family:var(--display); font-size:13px; color:var(--purple-deeper); margin-bottom:14px; letter-spacing:0.04em; }
+  .footer-col a{ display:block; font-size:13.5px; color:var(--gray); margin-bottom:10px; transition:color .2s; }
+  .footer-col a:hover{ color:var(--purple); }
+  .footer-bottom{ border-top:1px solid var(--lavender-2); padding-top:24px; display:flex; justify-content:space-between; font-size:12.5px; color:var(--gray); flex-wrap:wrap; gap:10px; }
+
+  /* REVEAL ANIMATION — visible by default; animation is progressive enhancement only */
+  .reveal{ opacity:1; transform:none; }
+  html.js-anim .reveal{ opacity:0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  html.js-anim .reveal.visible{ opacity:1; transform:none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 980px){
+    .hero-grid, .diff-wrap, .cta-grid{ grid-template-columns:1fr; }
+    .problem-grid, .phva-grid, .benefit-grid{ grid-template-columns: repeat(2,1fr); }
+    .tab-panel.active{ grid-template-columns: 1fr 1fr; }
+    .timeline-track{ grid-template-columns: repeat(5,1fr); }
+    .test-grid{ grid-template-columns: 1fr; }
+    .nav-links{ display:none; }
+    .burger{ display:flex; }
+    .cta-section{ padding:40px 26px; margin:0 16px; }
+  }
+  @media (max-width: 640px){
+    .container{ padding:0 20px; }
+    .section{ padding:76px 0; }
+    .problem-grid, .phva-grid, .benefit-grid, .tab-panel.active{ grid-template-columns:1fr; }
+    .timeline-track{ grid-template-columns: 1fr 1fr; gap:28px; }
+    .hero{ padding:150px 0 70px; }
+    .hero-ctas{ flex-direction:column; align-items:flex-start; }
+    .wheel-badge{ display:none; }
+    .diff-visual{ padding:30px; }
+    .cta-form{ padding:22px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="navHeader">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <svg class="mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="#7B52AB" stroke-width="2"/>
+        <path d="M20 8 L20 20 L29 25" stroke="#7B52AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="20" r="3.4" fill="#7B52AB"/>
+      </svg>
+      <span>EUNOia<span class="sub">SST LABS</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#solucion">Sistema SST</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-primary" style="padding:12px 22px; font-size:13.5px;">Agenda tu diagnóstico</a>
+      <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Laboratorio de innovación en SST</span>
+        <h1>Diseñamos la seguridad<br>de <span class="accent">tu gente</span> con precisión<br>de laboratorio.</h1>
+        <p class="lead">Implementamos y mantenemos tu Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) para pymes y unidades residenciales: cumplimiento normativo, menos accidentalidad y equipos que trabajan tranquilos.</p>
+        <div class="hero-ctas">
+          <a href="#contacto" class="btn btn-primary">Agenda tu diagnóstico gratuito</a>
+          <a href="#solucion" class="btn btn-ghost">Ver cómo funciona</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>+120</b><span>Organizaciones asesoradas</span></div>
+          <div class="stat"><b>98%</b><span>Cumplimiento en auditorías</span></div>
+          <div class="stat"><b>4</b><span>Fases del ciclo PHVA cubiertas</span></div>
+        </div>
+      </div>
+
+      <div class="wheel-wrap reveal">
+        <div class="wheel-badge b1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#14B899" stroke-width="2.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+          Cumplimiento Res. 0312
+        </div>
+        <div class="wheel-badge b2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          Mejora continua
+        </div>
+        <div class="wheel-card">
+          <svg class="wheel-svg" viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="128" fill="none" stroke="#F0E9F8" stroke-width="26"/>
+            <circle cx="160" cy="160" r="128" fill="none" stroke="#7B52AB" stroke-width="26" stroke-dasharray="201 603" stroke-linecap="round" transform="rotate(-90 160 160)"/>
+            <circle cx="160" cy="160" r="128" fill="none" stroke="#9A6FC4" stroke-width="26" stroke-dasharray="201 603" stroke-dashoffset="-201" stroke-linecap="round" transform="rotate(-90 160 160)"/>
+            <circle cx="160" cy="160" r="128" fill="none" stroke="#14B899" stroke-width="26" stroke-dasharray="201 603" stroke-dashoffset="-402" stroke-linecap="round" transform="rotate(-90 160 160)"/>
+            <circle cx="160" cy="160" r="128" fill="none" stroke="#2E1B47" stroke-width="26" stroke-dasharray="201 603" stroke-dashoffset="-603" stroke-linecap="round" transform="rotate(-90 160 160)"/>
+            <circle cx="160" cy="160" r="86" fill="#FFFFFF"/>
+            <text x="160" y="152" text-anchor="middle" class="wheel-center-label">CICLO</text>
+            <text x="160" y="172" text-anchor="middle" class="wheel-center-label" style="font-size:15px;">PHVA</text>
+            <text x="160" y="34" text-anchor="middle" class="wheel-center-label" style="font-size:11px; fill:#4B2E73;">P</text>
+            <text x="286" y="164" text-anchor="middle" class="wheel-center-label" style="font-size:11px; fill:#4B2E73;">H</text>
+            <text x="160" y="292" text-anchor="middle" class="wheel-center-label" style="font-size:11px; fill:#0E8E77;">V</text>
+            <text x="36" y="164" text-anchor="middle" class="wheel-center-label" style="font-size:11px; fill:#FFFFFF;">A</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> El riesgo de no actuar</span>
+        <h2>Operar sin un SG-SST no es solo un riesgo legal, es un riesgo humano.</h2>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card reveal">
+          <b>Sanciones económicas</b>
+          <p>Multas del Ministerio del Trabajo que pueden superar los 500 SMMLV según la gravedad del incumplimiento.</p>
+        </div>
+        <div class="problem-card reveal">
+          <b>Accidentalidad evitable</b>
+          <p>Sin matriz de riesgos ni controles, aumentan los incidentes, el ausentismo y los costos ocultos.</p>
+        </div>
+        <div class="problem-card reveal">
+          <b>Exposición legal</b>
+          <p>Demandas laborales y responsabilidad civil o penal frente a accidentes graves o mortales.</p>
+        </div>
+        <div class="problem-card reveal">
+          <b>Reputación en juego</b>
+          <p>Clientes, aseguradoras y contratantes exigen cada vez más evidencia de un sistema de gestión sólido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION - PHVA -->
+  <section class="section alt" id="solucion">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> Nuestra metodología</span>
+        <h2>Un Sistema de Gestión SST construido sobre el ciclo PHVA</h2>
+        <p style="margin-top:14px;">Planeamos, hacemos, verificamos y actuamos de forma continua: así garantizamos que tu sistema no se quede en un documento, sino que funcione en el día a día de tu operación.</p>
+      </div>
+      <div class="phva-grid">
+        <div class="phva-card reveal">
+          <div class="phva-letter">P</div>
+          <h3>Planear</h3>
+          <p>Diagnóstico inicial y hoja de ruta del sistema.</p>
+          <ul>
+            <li>Diagnóstico inicial (estándares mínimos)</li>
+            <li>Política y objetivos de SST</li>
+            <li>Matriz de peligros y riesgos</li>
+            <li>Plan anual de trabajo</li>
+          </ul>
+        </div>
+        <div class="phva-card reveal">
+          <div class="phva-letter">H</div>
+          <h3>Hacer</h3>
+          <p>Implementación en el terreno, con tu equipo.</p>
+          <ul>
+            <li>Capacitaciones e inducciones</li>
+            <li>Brigadas de emergencia</li>
+            <li>Entrega y control de EPP</li>
+            <li>Exámenes médicos ocupacionales</li>
+          </ul>
+        </div>
+        <div class="phva-card reveal">
+          <div class="phva-letter">V</div>
+          <h3>Verificar</h3>
+          <p>Medición objetiva de lo que sí está funcionando.</p>
+          <ul>
+            <li>Auditorías internas</li>
+            <li>Indicadores de gestión</li>
+            <li>Investigación de incidentes</li>
+            <li>Seguimiento a estándares mínimos</li>
+          </ul>
+        </div>
+        <div class="phva-card reveal">
+          <div class="phva-letter">A</div>
+          <h3>Actuar</h3>
+          <p>Mejora continua, no solo corrección puntual.</p>
+          <ul>
+            <li>Acciones correctivas y preventivas</li>
+            <li>Revisión por la dirección</li>
+            <li>Actualización normativa</li>
+            <li>Plan de mejora continua</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> Servicios</span>
+        <h2>Asesoría hecha a la medida de tu tipo de organización</h2>
+      </div>
+      <div class="tabs reveal">
+        <button class="tab-btn active" data-tab="empresas">Empresas</button>
+        <button class="tab-btn" data-tab="residencial">Unidades residenciales</button>
+      </div>
+
+      <div class="tab-panel active" id="empresas">
+        <div class="service-card reveal">
+          <h4>Implementación del SG-SST</h4>
+          <p>Diseño e implementación completa del sistema, ajustado al tamaño y sector de tu empresa.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Estándares mínimos — Res. 0312</h4>
+          <p>Evaluación y cumplimiento de los estándares mínimos exigidos por la normativa vigente.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>COPASST y Comité de Convivencia</h4>
+          <p>Conformación, capacitación y acompañamiento a vigías y comités obligatorios.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Plan de emergencias</h4>
+          <p>Planes de prevención, preparación y respuesta ante emergencias, con simulacros incluidos.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Capacitación continua</h4>
+          <p>Formación a líderes y colaboradores en autocuidado, riesgos y procedimientos seguros.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Auditorías y actualización normativa</h4>
+          <p>Revisión periódica del sistema y actualización frente a cambios en la legislación.</p>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="residencial">
+        <div class="service-card reveal">
+          <h4>SST para personal operativo</h4>
+          <p>Gestión de riesgos para vigilancia, aseo y mantenimiento de la copropiedad.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Planes de emergencia y evacuación</h4>
+          <p>Rutas de evacuación, puntos de encuentro y protocolos ante incendios o sismos.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Brigadas comunitarias</h4>
+          <p>Formación de brigadistas entre residentes y personal para primera respuesta.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Acompañamiento a la administración</h4>
+          <p>Soporte al administrador y consejo en el cumplimiento de sus obligaciones en SST.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Señalización y elementos de seguridad</h4>
+          <p>Diagnóstico y recomendaciones sobre señalización, extintores y botiquines.</p>
+        </div>
+        <div class="service-card reveal">
+          <h4>Capacitación a copropietarios</h4>
+          <p>Sensibilización en autocuidado y prevención para toda la comunidad residencial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section alt" id="proceso">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> Cómo trabajamos</span>
+        <h2>De la primera visita a un sistema que se sostiene solo</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-track">
+          <div class="tl-step reveal">
+            <div class="tl-num">1</div>
+            <h4>Diagnóstico</h4>
+            <p>Evaluamos el estado actual frente a los estándares mínimos.</p>
+          </div>
+          <div class="tl-step reveal">
+            <div class="tl-num">2</div>
+            <h4>Diseño</h4>
+            <p>Construimos el sistema a la medida de tu operación y riesgos.</p>
+          </div>
+          <div class="tl-step reveal">
+            <div class="tl-num">3</div>
+            <h4>Implementación</h4>
+            <p>Ponemos el sistema a funcionar con tu equipo, en terreno.</p>
+          </div>
+          <div class="tl-step reveal">
+            <div class="tl-num">4</div>
+            <h4>Acompañamiento</h4>
+            <p>Sostenemos el sistema con seguimiento periódico y soporte.</p>
+          </div>
+          <div class="tl-step reveal">
+            <div class="tl-num">5</div>
+            <h4>Auditoría</h4>
+            <p>Verificamos resultados y ajustamos el plan de mejora continua.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section" id="beneficios">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span> Resultados</span>
+        <h2>Lo que gana tu organización al trabajar con EUNOia</h2>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit-card reveal">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+          <h4>Cumplimiento legal</h4>
+          <p>Evita sanciones y mantén tu operación dentro del marco normativo vigente.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="icon-circle teal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg></div>
+          <h4>Menos accidentalidad</h4>
+          <p>Reduce incidentes, ausentismo y los costos ocultos que generan.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M17 11a4 4 0 100-8"/><path d="M1 21v-1a6 6 0 016-6h4a6 6 0 016 6v1"/><path d="M17 14a6 6 0 016 6v1"/></svg></div>
+          <h4>Mejor clima laboral</h4>
+          <p>Colaboradores que se sienten cuidados trabajan con más compromiso.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="icon-circle teal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z"/></svg></div>
+          <h4>Competitividad</h4>
+          <p>Mejor reputación frente a clientes, aseguradoras y aliados comerciales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section alt">
+    <div class="container diff-wrap">
+      <div>
+        <span class="eyebrow reveal"><span class="dot"></span> Por qué EUNOia</span>
+        <h2 class="reveal" style="margin-bottom:34px;">Un laboratorio de innovación aplicado a la seguridad y salud en el trabajo</h2>
+        <div class="diff-list">
+          <div class="diff-item reveal">
+            <div class="icon-circle dark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div>
+              <h4>Equipo experto y multidisciplinario</h4>
+              <p>Profesionales en SST, derecho laboral y gestión del riesgo, dedicados a tu caso.</p>
+            </div>
+          </div>
+          <div class="diff-item reveal">
+            <div class="icon-circle dark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.9 2.9M16.9 16.9l2.9 2.9M1 12h4M19 12h4M4.2 19.8l2.9-2.9M16.9 7.1l2.9-2.9"/></svg></div>
+            <div>
+              <h4>Enfoque de innovación continua</h4>
+              <p>Actualizamos procesos y herramientas para que tu sistema evolucione con tu empresa.</p>
+            </div>
+          </div>
+          <div class="diff-item reveal">
+            <div class="icon-circle dark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></div>
+            <div>
+              <h4>Acompañamiento cercano y humano</h4>
+              <p>No entregamos un documento y desaparecemos: sostenemos el sistema contigo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="diff-visual reveal">
+        <span class="eyebrow" style="background:rgba(255,255,255,0.15); color:#fff;"><span class="dot"></span> Nuestro compromiso</span>
+        <h3>Tranquilidad, medible en resultados.</h3>
+        <p>Convertimos una obligación legal en una ventaja para tu organización: menos riesgo, más confianza y equipos que vuelven sanos a casa.</p>
+        <p class="diff-quote">"Duerme tranquilo sabiendo que tu empresa cumple."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal" style="margin-left:auto; margin-right:auto;">
+        <span class="eyebrow"><span class="dot"></span> Confianza</span>
+        <h2>Organizaciones que ya trabajan con nosotros</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <p class="quote">"Con EUNOia pasamos de tener el SG-SST en papel a un sistema que realmente se vive en cada punto de venta."</p>
+          <div class="test-who">
+            <div class="test-avatar">VP</div>
+            <div><b>Vi Pizza</b><span>Cliente empresa</span></div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <p class="quote">"El acompañamiento a nuestra copropiedad nos dio claridad total sobre las obligaciones en SST que ni sabíamos que teníamos."</p>
+          <div class="test-who">
+            <div class="test-avatar">77</div>
+            <div><b>77 Tower</b><span>Unidad residencial</span></div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <p class="quote">"Como consultora de desarrollo remoto, necesitábamos un SG-SST pensado para equipos híbridos. EUNOia lo resolvió sin fricción."</p>
+          <div class="test-who">
+            <div class="test-avatar">IL</div>
+            <div><b>Ilógica</b><span>Consultora de desarrollo digital/remoto</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clients-strip reveal">
+        <span>También confían en nosotros:</span>
+        <div class="clients-marquee">
+          <span>Zanetti</span><span>Maderos</span><span>Living</span><span>Compostela</span>
+          <span>París Parque Residencial</span><span>Limpiamos Ya</span><span>Ciudad del Bosque</span>
+          <span>Kamelot</span><span>Terraverde</span><span>D&J Taller Mecánico</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section class="section" id="contacto" style="padding-top:0;">
+    <div class="cta-section reveal">
+      <div class="cta-grid">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,0.15); color:#fff;"><span class="dot"></span> Hablemos</span>
+          <h2>Agenda tu diagnóstico gratuito de SST</h2>
+          <p>En una sesión de 30 minutos revisamos el estado actual de tu organización frente a los estándares mínimos y te contamos, sin costo, por dónde empezar.</p>
+          <a href="https://wa.me/573014984628?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratuito%20de%20SST" target="_blank" rel="noopener" class="btn btn-white" style="margin-bottom:26px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.9.53 3.68 1.44 5.2L2 22l5.02-1.53a9.86 9.86 0 004.98 1.34h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.63 14.05c-.24.67-1.4 1.31-1.93 1.36-.5.05-1.03.24-3.44-.72-2.9-1.16-4.77-4.1-4.92-4.29-.14-.19-1.17-1.56-1.17-2.98s.72-2.11 1-2.4c.24-.26.53-.32.71-.32h.5c.16 0 .38-.03.58.44.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.57.17.28.75 1.23 1.6 1.99 1.1.98 2.03 1.29 2.32 1.43.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.28.38-.24.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.17 1.4z"/></svg>
+            Escríbenos por WhatsApp
+          </a>
+          <div class="contact-info">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.34 1.79.66 2.64a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.44-1.23a2 2 0 012.11-.45c.85.32 1.74.54 2.64.66A2 2 0 0122 16.92z"/></svg> Lina Giraldo · 301 498 4628</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.34 1.79.66 2.64a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.44-1.23a2 2 0 012.11-.45c.85.32 1.74.54 2.64.66A2 2 0 0122 16.92z"/></svg> Felipe Estrada · 318 386 3893</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg> soylinagiraldosst@gmail.com</div>
+          </div>
+        </div>
+        <div class="cta-form">
+          <div id="formSuccess" class="form-success" style="display:none;">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h4>¡Solicitud enviada!</h4>
+            <p>Gracias por escribirnos. Un miembro del equipo de EUNOia se pondrá en contacto contigo muy pronto para agendar tu diagnóstico gratuito.</p>
+            <a href="https://wa.me/573014984628?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20de%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:8px;">Escribir por WhatsApp ahora</a>
+          </div>
+          <div id="formWrap">
+          <h4>Cuéntanos sobre tu organización</h4>
+          <form id="diagForm" action="https://formspree.io/f/xojgejga" method="POST">
+            <input type="hidden" name="_subject" value="Nueva solicitud de diagnóstico SST — EUNOia">
+            <div class="form-row">
+              <input type="text" name="nombre" placeholder="Nombre completo" required>
+              <input type="text" name="organizacion" placeholder="Empresa o unidad residencial" required>
+              <select name="tipo" required>
+                <option value="" disabled selected>Tipo de organización</option>
+                <option>Empresa</option>
+                <option>Unidad residencial</option>
+              </select>
+              <input type="email" name="email" placeholder="Correo electrónico" required>
+              <input type="tel" name="telefono" placeholder="Teléfono / WhatsApp" required>
+              <textarea rows="3" name="mensaje" placeholder="Cuéntanos brevemente tu necesidad"></textarea>
+              <button type="submit" class="btn btn-primary" id="diagSubmitBtn">Solicitar diagnóstico gratuito</button>
+            </div>
+          </form>
+          <p style="font-size:12px; color:var(--gray); margin-top:14px; text-align:center;">Tus datos llegan directo a nuestro correo. ¿Prefieres algo más rápido? <a href="https://wa.me/573014984628?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratuito%20de%20SST" target="_blank" rel="noopener" style="color:var(--purple); font-weight:700;">Escríbenos por WhatsApp</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <svg class="mark" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" stroke="#7B52AB" stroke-width="2"/>
+            <path d="M20 8 L20 20 L29 25" stroke="#7B52AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="3.4" fill="#7B52AB"/>
+          </svg>
+          <span>EUNOia<span class="sub">SST LABS</span></span>
+        </a>
+        <p>Laboratorio de innovación en Seguridad y Salud en el Trabajo para pymes y unidades residenciales.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Navegación</h5>
+          <a href="#solucion">Sistema SST</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#beneficios">Beneficios</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contacto</h5>
+          <a href="mailto:soylinagiraldosst@gmail.com">soylinagiraldosst@gmail.com</a>
+          <a href="tel:+573014984628">Lina Giraldo · 301 498 4628</a>
+          <a href="tel:+573183863893">Felipe Estrada · 318 386 3893</a>
+          <a href="https://wa.me/573014984628" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EUNOia SST Labs. Todos los derechos reservados.</span>
+      <span>Diseñado con precisión de laboratorio.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll shadow
+  const navHeader = document.getElementById('navHeader');
+  window.addEventListener('scroll', () => {
+    navHeader.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile burger (simple toggle showing links in nav for small screens)
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const isOpen = navLinks.style.display === 'flex';
+    navLinks.style.display = isOpen ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = '#fff';
+    navLinks.style.padding = '20px 32px';
+    navLinks.style.boxShadow = '0 12px 24px -12px rgba(46,27,71,0.25)';
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Enable scroll-reveal animation only if JS actually runs (progressive enhancement)
+  document.documentElement.classList.add('js-anim');
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Safety net: if something prevents the observer from firing (odd webviews, etc.),
+  // force everything visible after a short delay so content is never stuck hidden.
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+  }, 2000);
+
+  // Diagnostic form — submit via AJAX to Formspree, show branded confirmation
+  const diagForm = document.getElementById('diagForm');
+  const formWrap = document.getElementById('formWrap');
+  const formSuccess = document.getElementById('formSuccess');
+  const submitBtn = document.getElementById('diagSubmitBtn');
+
+  if (diagForm) {
+    diagForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      submitBtn.textContent = 'Enviando...';
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch(diagForm.action, {
+          method: 'POST',
+          body: new FormData(diagForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          formWrap.style.display = 'none';
+          formSuccess.style.display = 'block';
+          diagForm.reset();
+        } else {
+          alert('No pudimos enviar tu solicitud. Por favor escríbenos directo por WhatsApp o inténtalo de nuevo.');
+        }
+      } catch (err) {
+        alert('No pudimos enviar tu solicitud. Por favor escríbenos directo por WhatsApp o inténtalo de nuevo.');
+      } finally {
+        submitBtn.textContent = 'Solicitar diagnóstico gratuito';
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
